@@ -2,10 +2,11 @@
 
 {
   # Determinate already manages the Nix daemon, so nix-darwin shouldn't.
-  nix.enable = false;
+  nix.enable = true;
+  nix.settings.trusted-users = [ "houf" ];
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.hostPlatform = "aarch64-darwin"; # use x86_64-darwin for Intel CPU
+  nixpkgs.hostPlatform = "x86_64-darwin"; # use x86_64-darwin for Intel CPU
 
   system.primaryUser = user;
   users.users.${user} = {
@@ -36,10 +37,17 @@
     onActivation.extraFlags = [ "--force" ];
     brews = [
       "herdr"
+      "neovim"
+      "lazygit"
+      "node"
+      "pcre2"   # dep of the codex cask (recorded in its install receipt)
+      "ripgrep" # dep of the codex cask (recorded in its install receipt)
+      "tmux"
+      "uv"
+      "borkdude/brew/babashka"
     ];
     casks = [
-      "wezterm"
-      "claude-code"
+      "codex"
     ];
   };
 }

@@ -7,15 +7,18 @@ in
 {
   home.username = user;
   home.homeDirectory = "/Users/${user}";
-  home.stateVersion = "24.11";
+  home.stateVersion = "26.05";
   home.packages = with pkgs; [
     # cli i use constantly
     ripgrep   # fast search
     fd        # fast find
     fzf       # fuzzy finder
     jq        # json on the command line
-    lazygit
-    neovim
+    gh
+    rustup
+    # devenv.sh
+    devenv
+    direnv
     # the font everything renders in
     nerd-fonts.hack
   ];
@@ -31,12 +34,23 @@ in
     '';
     shellAliases = {
       ".." = "cd ..";
-      add = "git add .";
+      l = "ls -CF";
+      la = "ls -A";
+      ll = "ls -l";
+      ls = "ls -G";
+      ga = "git add .";
+      gs = "git status";
+      gl = "git log --oneline --graph --decorate --all";
+      gm = "git switch main";
+      gca = "git commit -a --amend --no-edit";
+      gci = "git commit";
+      gco = "git restore";
+      gdi = "git diff";
+      gsh = "git show";
       push = "git push";
       pull = "git pull";
-      m = "git switch main";
-      cc = "claude --dangerously-skip-permissions";
-      co = "codex --full-auto";
+      rebase = "git rebase";
+      stash = "git stash";
     };
   };
 
@@ -53,13 +67,21 @@ in
     };
   };
 
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true; # see note on other shells below
+    nix-direnv.enable = true;
+  };
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "dukefong8";
+      email = "dukefong8@gmail.com";
+    };
+  };
+
   # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
-  home.file.".config/wezterm".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/wezterm";
-  home.file.".config/nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/nvim";
-  home.file.".config/herdr".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/herdr";
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
 
