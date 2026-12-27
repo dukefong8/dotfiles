@@ -9,12 +9,16 @@ in
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "26.05";
   home.packages = with pkgs; [
-    # cli i use constantly
-    ripgrep   # fast search
-    fd        # fast find
-    fzf       # fuzzy finder
-    jq        # json on the command line
+    fd
+    fzf
+    jq
     gh
+    openssl
+    openssl.dev
+    pkg-config
+    ripgrep
+    yazi
+    go
     rustup
     # devenv.sh
     devenv
@@ -24,6 +28,9 @@ in
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
+  home.sessionVariables.BUN_INSTALL = "$HOME/.bun";
+  home.sessionVariables.PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+  home.sessionPath = [ "$HOME/.local/bin" "$HOME/.bun/bin" "$HOME/.cargo/bin" "$HOME/.cabal/bin" "$HOME/.ghcup/bin" ];
 
   programs.zsh = {
     enable = true;
@@ -31,27 +38,8 @@ in
     syntaxHighlighting.enable = true;  # commands turn green when valid
     initContent = ''
       bindkey '^f' autosuggest-accept
+      source "$HOME/.aliases"
     '';
-    shellAliases = {
-      ".." = "cd ..";
-      l = "ls -CF";
-      la = "ls -A";
-      ll = "ls -l";
-      ls = "ls -G";
-      ga = "git add .";
-      gs = "git status";
-      gl = "git log --oneline --graph --decorate --all";
-      gm = "git switch main";
-      gca = "git commit -a --amend --no-edit";
-      gci = "git commit";
-      gco = "git restore";
-      gdi = "git diff";
-      gsh = "git show";
-      push = "git push";
-      pull = "git pull";
-      rebase = "git rebase";
-      stash = "git stash";
-    };
   };
 
   programs.starship = {
@@ -80,25 +68,4 @@ in
       email = "dukefong8@gmail.com";
     };
   };
-
-  # Edit-in-place: the real file stays in my repo, ~/.config just points at it.
-  home.file.".claude/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
-
-  # Keep Pi's credential and runtime state local by linking only authored files and directories.
-  home.file.".pi/agent/themes".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/themes";
-  home.file.".pi/agent/extensions".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/extensions";
-  home.file.".pi/agent/models.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/models.json";
-  home.file.".pi/agent/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/settings.json";
-
-  home.file.".claude/CLAUDE.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-  home.file.".codex/AGENTS.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
-  home.file.".config/opencode/AGENTS.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
 }

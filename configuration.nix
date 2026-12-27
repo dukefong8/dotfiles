@@ -36,18 +36,11 @@
     onActivation.autoUpdate = true;
     onActivation.extraFlags = [ "--force" ];
     brews = [
-      "herdr"
-      "neovim"
-      "lazygit"
-      "node"
-      "pcre2"   # dep of the codex cask (recorded in its install receipt)
-      "ripgrep" # dep of the codex cask (recorded in its install receipt)
-      "tmux"
-      "uv"
       "borkdude/brew/babashka"
     ];
     casks = [
-      "codex"
+      "claude-code"
+      "rex-app"
     ];
   };
 }
